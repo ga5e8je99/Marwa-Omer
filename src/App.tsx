@@ -17,16 +17,16 @@ const INVITE = {
   verseRef: 'سورة الروم — آية ٢١',
   bismillah: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
   welcome:
-    'بقلوب تفيض فرحاً ومحبة، وببركة من الله وتوفيقه، يسرنا ويشرفنا دعوتكم لحضور حفل زفافنا الميمون',
-  honor: 'حضوركم يكتمل به أُنسنا، ودعواتكم الصادقة أغلى هدية تزيّن بداية رحلتنا',
+    'بقلوب مليانة فرح ومحبة، وبنعمة ربنا وتوفيقه، يسعدنا ويشرفنا تيجوا تشاركونا ليلة زفافنا',
+  honor: 'وجودكم معانا هو اللي بيكمّل فرحتنا، ودعوتكم من قلبكم أغلى هدية معانا في أول الطريق',
   venueName: 'قاعة ريفيرا',
   venueSub: 'للمناسبات — الإسماعيلية',
   venueAddress: 'طريق البلاجات، الإسماعيلية، مصر',
   mapUrl: 'https://maps.google.com/?q=Riviera+Hall+Ismailia+Egypt',
   mapEmbed:
     'https://maps.google.com/maps?q=Riviera+Hall+Ismailia+Egypt&t=&z=14&ie=UTF8&iwloc=&output=embed',
-  closingHeading: 'نتشرف بحضوركم ومشاركتكم فرحتنا',
-  closingLine: 'وجودكم معنا يُكمل فرحتنا',
+  closingHeading: 'يسعدنا ويشرفنا تشاركونا فرحتنا',
+  closingLine: 'وجودكم معانا هو اللي بيكمّل الفرحة',
   blessing: 'بارك الله لهما وبارك عليهما وجمع بينهما في خير',
   credit: 'صُمِّمت بكل حب لتبقى فرحتكم ذكرى لا تُنسى',
 };
@@ -38,9 +38,9 @@ const MUSIC = { src: '/music.mp3', start: 99, end: 139, volume: 0.5 };
 /* ------------------------------------------------------------------ */
 const CSS = `
 :root{
-  --burgundy:#581a31;--wine:#72273d;--deep:#381622;--cream:#faecdc;--ivory:#fff8ee;
-  --gold:#aa824e;--gold-soft:#c3a075;--ink:#5a4237;--canvas:#f7e4d0;
-  --shadow:0 20px 65px #5b26301a;
+  --burgundy:#0f3d39;--wine:#17544e;--deep:#08231f;--cream:#f7f1e6;--ivory:#fffdf7;
+  --gold:#b08d4f;--gold-soft:#c9a97a;--ink:#3f4a45;--canvas:#f1e9db;--red:#a8323c;
+  --shadow:0 20px 65px #0a2a261a;
 }
 html{scroll-snap-type:none!important;height:auto!important;background:var(--canvas)!important;color:var(--ink)}
 body{background:var(--canvas)!important;color:var(--ink);font-family:'Amiri',serif;-webkit-font-smoothing:antialiased}
@@ -104,8 +104,8 @@ body{background:var(--canvas)!important;color:var(--ink);font-family:'Amiri',ser
 /* ---------- audio ---------- */
 .audio-control{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
  z-index:900;width:54px;height:54px;border:1px solid #b88f5b;border-radius:50%;
- background:linear-gradient(160deg,#6d2439,#4a1526);color:#f4dfc0;display:grid;place-items:center;
- box-shadow:0 8px 22px #40121f55;cursor:pointer;transition:transform .2s ease,opacity .3s ease}
+ background:linear-gradient(160deg,#134943,#0b2b28);color:#f4dfc0;display:grid;place-items:center;
+ box-shadow:0 8px 22px #08231f55;cursor:pointer;transition:transform .2s ease,opacity .3s ease}
 .audio-control:hover{transform:scale(1.06)}
 .audio-control:focus-visible{outline:3px solid #e8ca94;outline-offset:3px}
 .audio-control svg{width:24px;height:24px;fill:currentColor}
@@ -117,7 +117,7 @@ const CSS2 = `
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:clamp(660px,94vh,900px);display:flex;flex-direction:column;
  align-items:center;justify-content:flex-end;text-align:center;overflow:hidden;
- background:radial-gradient(120% 90% at 50% 0%,#6e2338 0%,#54172c 45%,#3b1122 100%);
+ background:radial-gradient(120% 90% at 50% 0%,#134943 0%,#0f3d39 45%,#08231f 100%);
  padding:0 24px 104px;color:#f6e3c6}
 .hero__media{position:absolute;top:0;left:0;width:100%;height:64%;overflow:hidden;
  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 66%,rgba(0,0,0,.35) 88%,transparent 100%);
@@ -126,7 +126,7 @@ const CSS2 = `
  object-position:center 42%;filter:saturate(.97) contrast(1.02)}
 .hero__poster{display:none}
 .hero__shade{position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(180deg,#3b1122b3 0%,#3b112200 26%,#3b112200 46%,#3b1122d9 74%,#3b1122 88%)}
+ background:linear-gradient(180deg,#08231fb3 0%,#08231f00 26%,#08231f00 46%,#08231fd9 74%,#08231f 88%)}
 .hero__words{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
 .hero__glow{position:absolute;inset:auto 0 -30% 0;height:70%;
  background:radial-gradient(60% 60% at 50% 100%,#c79a5d40,transparent 70%);pointer-events:none}
@@ -224,10 +224,10 @@ const CSS3 = `
  border:2px solid #bd9966;overflow:hidden;background:#f1eee6;box-shadow:0 10px 32px #76412b25}
 .map-frame iframe{border:0;width:100%;height:100%;display:block}
 .venue__button{display:inline-flex;align-items:center;gap:12px;text-decoration:none;
- background:linear-gradient(160deg,#6d2439,#4a1526);color:#fff4e4;border:1px solid #b88f5b;
- box-shadow:0 10px 25px #5b1c3240;padding:15px 28px;border-radius:32px;font-weight:700;
+ background:linear-gradient(160deg,#134943,#0b2b28);color:#fff4e4;border:1px solid #b88f5b;
+ box-shadow:0 10px 25px #0e353140;padding:15px 28px;border-radius:32px;font-weight:700;
  font-family:'Cairo',sans-serif;font-size:16px;transition:transform .2s ease,box-shadow .2s ease}
-.venue__button:hover{transform:translateY(-2px);box-shadow:0 14px 30px #5b1c3250}
+.venue__button:hover{transform:translateY(-2px);box-shadow:0 14px 30px #0e353150}
 .venue__button svg{width:18px;height:18px;fill:#e4c08b}
 /* ---------- rsvp ---------- */
 .rsvp{padding:14px 18px 74px}
@@ -251,7 +251,7 @@ const CSS3 = `
 .rsvp .choice:hover{border-color:#d3ae95}
 .rsvp .choice.is-on{border-color:#87445c;background:#f7e9e8}
 .rsvp input[type=radio]{accent-color:var(--burgundy);width:18px;height:18px;margin:0}
-.rsvp__submit{background:linear-gradient(160deg,#6d2439,#4a1526);color:#fff;border:0;padding:15px;
+.rsvp__submit{background:linear-gradient(160deg,#134943,#0b2b28);color:#fff;border:0;padding:15px;
  border-radius:14px;font-family:'Cairo',sans-serif;font-size:17px;font-weight:700;margin-top:14px;
  box-shadow:0 8px 22px #56203938;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;
  transition:transform .2s ease,opacity .2s ease}
@@ -271,7 +271,7 @@ const CSS3 = `
 .closing__flourish{position:relative;z-index:1;width:170px;margin:6px auto 0;color:#b58f5b;opacity:.9}
 .closing__photo{position:relative;z-index:1;width:min(74%,318px);margin:10px auto 14px;padding:7px;
  background:linear-gradient(180deg,#fffaf1,#f6e3c8);border:1px solid #c8a274;
- border-radius:180px 180px 16px 16px;box-shadow:0 16px 34px #5b26302b}
+ border-radius:180px 180px 16px 16px;box-shadow:0 16px 34px #0a2a262b}
 .closing__photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 26%;
  border-radius:172px 172px 10px 10px}
 .closing__copy{text-align:center;margin:0;padding:0;color:#764738}
@@ -399,11 +399,11 @@ const CountdownSection: React.FC = () => {
   return (
     <section className="countdown-section glitter" id="date" aria-labelledby="countHeading">
       <h2 id="countHeading" className="section-title" data-reveal>
-        باقي على فرحتنا
+        فاضل على فرحنا
       </h2>
       <Divider className="section-divider" />
       {c.over ? (
-        <p className="countdown__done">تمّ الزفاف بحمد الله</p>
+        <p className="countdown__done">الفرح تمّ بحمد الله</p>
       ) : (
         <div className="countdown" role="timer" aria-label="الوقت المتبقي على الزفاف">
           <div className="countdown__item">
@@ -484,12 +484,12 @@ const RsvpSection: React.FC = () => {
     event.preventDefault();
     if (name.trim().length < 2) {
       setState('error');
-      setFeedback('يرجى كتابة اسمك أولاً');
+      setFeedback('اكتب اسمك الأول');
       return;
     }
     if (!attendance) {
       setState('error');
-      setFeedback('يرجى اختيار حالة الحضور');
+      setFeedback('اختار هتحضر ولا لأ');
       return;
     }
 
@@ -525,17 +525,17 @@ const RsvpSection: React.FC = () => {
     }
 
     setState('done');
-    setFeedback('تم تسجيل ردك، شكرًا لمشاركتنا فرحتنا 🤍');
+    setFeedback('وصلنا ردك، شكرًا إنك هتشاركنا فرحتنا 🤍');
   };
 
   return (
     <section className="rsvp glitter" id="rsvp" aria-labelledby="rsvpTitle">
       <div className="rsvp__panel" data-reveal>
         <h2 id="rsvpTitle" className="section-title">
-          تأكيد الحضور
+          هتيجي تشاركنا؟
         </h2>
         <Divider className="section-divider" />
-        <p className="rsvp__subtitle">سعداء بوجودكم معنا في أجمل أيامنا</p>
+        <p className="rsvp__subtitle">فرحنا بيكمّل بوجودكم في أجمل أيامنا</p>
         <form onSubmit={submit} noValidate>
           <label htmlFor="guestName">الاسم</label>
           <input
@@ -545,11 +545,11 @@ const RsvpSection: React.FC = () => {
             maxLength={120}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="اكتب اسمك الكريم"
+            placeholder="اكتب اسمك"
           />
 
           <fieldset>
-            <legend>هل ستشرفنا بالحضور؟</legend>
+            <legend>هتشرفنا وتيجي؟</legend>
             <label className={'choice' + (attendance === 'yes' ? ' is-on' : '')}>
               <input
                 type="radio"
@@ -558,7 +558,7 @@ const RsvpSection: React.FC = () => {
                 checked={attendance === 'yes'}
                 onChange={() => setAttendance('yes')}
               />
-              <span>نعم، سأحضر بكل سرور</span>
+              <span>أكيد جاي، ومبسوط</span>
             </label>
             <label className={'choice' + (attendance === 'no' ? ' is-on' : '')}>
               <input
@@ -568,12 +568,12 @@ const RsvpSection: React.FC = () => {
                 checked={attendance === 'no'}
                 onChange={() => setAttendance('no')}
               />
-              <span>أعتذر عن الحضور</span>
+              <span>معلش، مش هقدر أجي</span>
             </label>
           </fieldset>
 
           <label htmlFor="guestMessage">
-            تهنئتك للعروسين <small>(اختياري)</small>
+            كلمة حلوة للعروسين <small>(اختياري)</small>
           </label>
           <textarea
             id="guestMessage"
@@ -582,18 +582,18 @@ const RsvpSection: React.FC = () => {
             maxLength={1000}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="اكتب تهنئتك الجميلة هنا..."
+            placeholder="اكتب اللي في قلبك هنا..."
           />
 
           <button type="submit" className="rsvp__submit" disabled={state === 'sending'}>
-            {state === 'sending' ? 'جارٍ الإرسال...' : 'إرسال الرد'}
+            {state === 'sending' ? 'ثانية واحدة...' : 'ابعت الرد'}
             <Heart />
           </button>
           <p className={'rsvp__feedback' + (state === 'done' ? ' good' : '')} role="status" aria-live="polite">
             {feedback}
           </p>
           <p className="rsvp__note">
-            هذه نسخة عرض من الدعوة: يُسجَّل ردك على هذا الجهاز، ولا يصل إلى العروسين تلقائيًا.
+            دي نسخة عرض من الدعوة: ردك بيتسجّل على الجهاز ده، ومش بيوصل للعروسين لوحده.
           </p>
         </form>
       </div>
@@ -801,7 +801,7 @@ export const App: React.FC = () => {
             <p className="hero__nums hero__in d5">{INVITE.dateNums}</p>
           </div>
           <div className="hero__scroll hero__in d5">
-            اسحب للأسفل <span>⌄</span>
+            انزل لتحت <span>⌄</span>
           </div>
         </section>
 
