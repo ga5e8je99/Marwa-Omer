@@ -5,14 +5,15 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#F7E4E1',
+  themeColor: '#0f3d39',
   colorScheme: 'light',
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://marwa-omar-six.vercel.app'),
-  title: 'دعوة زفاف رحمة وعمر | 1 يناير 2027',
-  description: 'يسرنا ويشرفنا دعوتكم لحضور حفل زفاف رحمة وعمر. الجمعة 1 يناير 2027 في الإسماعيلية، مصر.',
+  metadataBase: new URL('https://marwa-omer.vercel.app'),
+  title: 'دعوة زفاف عمر ورحمة | 22 يناير 2027',
+  description:
+    'يسعدنا ويشرفنا تشاركونا فرحة عمر ورحمة. الجمعة 22 يناير 2027، الساعة 7 مساءً، قاعة ريفيرا — طريق البلاجات، الإسماعيلية.',
   icons: {
     icon: '/favicon.svg',
     apple: '/favicon.svg',
@@ -20,15 +21,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'ar_EG',
-    title: 'دعوة زفاف رحمة وعمر | 1 يناير 2027',
-    description: 'يسرنا ويشرفنا دعوتكم لحضور حفل زفاف رحمة وعمر. الجمعة 1 يناير 2027 في الإسماعيلية، مصر.',
-    images: ['/og-image.png'],
+    siteName: 'دعوة زفاف عمر ورحمة',
+    url: 'https://marwa-omer.vercel.app',
+    title: 'دعوة زفاف عمر ورحمة | 22 يناير 2027',
+    description:
+      'يسعدنا ويشرفنا تشاركونا فرحة عمر ورحمة. الجمعة 22 يناير 2027، الساعة 7 مساءً، قاعة ريفيرا — طريق البلاجات، الإسماعيلية.',
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 1200,
+        alt: 'قاعة ريفيرا في الإسماعيلية، دعوة زفاف عمر ورحمة',
+      },
+    ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'دعوة زفاف رحمة وعمر | 1 يناير 2027',
-    description: 'يسرنا ويشرفنا دعوتكم لحضور حفل زفاف رحمة وعمر. الجمعة 1 يناير 2027 في الإسماعيلية، مصر.',
-    images: ['/og-image.png'],
+    card: 'summary',
+    title: 'دعوة زفاف عمر ورحمة | 22 يناير 2027',
+    description:
+      'يسعدنا ويشرفنا تشاركونا فرحة عمر ورحمة. الجمعة 22 يناير 2027، الساعة 7 مساءً، قاعة ريفيرا — الإسماعيلية.',
+    images: ['/og-image.jpg'],
   },
 };
 
@@ -49,7 +61,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="bg-[#1E1815] text-[#4E3E37] antialiased selection:bg-rose/40 selection:text-taupe-dark"
+        className="bg-[#08231f] text-[#3f4a45] antialiased"
       >
         {children}
       </body>
