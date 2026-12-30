@@ -8,9 +8,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 const INVITE = {
   bride: { ar: 'رحمة', en: 'Rahma' },
   groom: { ar: 'عمر', en: 'Omar' },
-  targetISO: '2027-01-01T19:00:00+02:00',
-  dateShort: '1 يناير 2027',
-  dateLong: 'الجمعة 1 يناير 2027',
+  targetISO: '2027-01-22T19:00:00+02:00',
+  dateShort: '22 يناير 2027',
+  dateLong: 'الجمعة 22 يناير 2027',
+  dateNums: '22 . 01 . 2027',
   time: '7:00 مساءً',
   verse: '﴿ وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾',
   verseRef: 'سورة الروم — آية ٢١',
@@ -114,10 +115,17 @@ body{background:var(--canvas)!important;color:var(--ink);font-family:'Amiri',ser
 `;
 const CSS2 = `
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:clamp(620px,88vh,860px);display:flex;flex-direction:column;
- align-items:center;justify-content:center;text-align:center;overflow:hidden;
+.hero{position:relative;min-height:clamp(660px,94vh,900px);display:flex;flex-direction:column;
+ align-items:center;justify-content:flex-end;text-align:center;overflow:hidden;
  background:radial-gradient(120% 90% at 50% 0%,#6e2338 0%,#54172c 45%,#3b1122 100%);
- padding:74px 24px 92px;color:#f6e3c6}
+ padding:0 24px 104px;color:#f6e3c6}
+.hero__photo{position:absolute;top:0;left:0;width:100%;height:64%;object-fit:cover;object-position:center 42%;
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 66%,rgba(0,0,0,.35) 88%,transparent 100%);
+ mask-image:linear-gradient(to bottom,#000 0%,#000 66%,rgba(0,0,0,.35) 88%,transparent 100%);
+ filter:saturate(.96) contrast(1.02)}
+.hero__shade{position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,#3b1122b3 0%,#3b112200 26%,#3b112200 46%,#3b1122d9 74%,#3b1122 88%)}
+.hero__words{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
 .hero__glow{position:absolute;inset:auto 0 -30% 0;height:70%;
  background:radial-gradient(60% 60% at 50% 100%,#c79a5d40,transparent 70%);pointer-events:none}
 .hero__speck{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -125,8 +133,6 @@ const CSS2 = `
  opacity:.55;animation:drift linear infinite}
 @keyframes drift{0%{transform:translateY(0) scale(1);opacity:0}
  15%{opacity:.7}85%{opacity:.5}100%{transform:translateY(-120px) scale(.6);opacity:0}}
-.hero__arch{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:min(78%,420px);
- height:calc(100% - 150px);pointer-events:none;opacity:.42}
 .hero__eyebrow{position:relative;margin:0 0 6px;font-family:'Aref Ruqaa',serif;
  font-size:clamp(22px,5vw,32px);color:#e6c68f;letter-spacing:.01em}
 .hero__names{position:relative;margin:0;display:flex;align-items:center;justify-content:center;gap:.24em;
@@ -141,6 +147,8 @@ const CSS2 = `
 .hero__rule::before,.hero__rule::after{content:'';height:1px;flex:1;
  background:linear-gradient(90deg,transparent,#c69a63,transparent)}
 .hero__rule svg{width:22px;height:22px;opacity:.85}
+.hero__nums{font-family:'Cormorant Garamond',serif;letter-spacing:.34em;font-size:clamp(15px,3.2vw,19px);
+ color:#e6c68f;margin:-6px 0 0;opacity:.9;direction:ltr}
 .hero__date{position:relative;margin:0;font-family:'Amiri',serif;font-size:clamp(20px,4.6vw,27px);
  color:#f2ddbc}
 .hero__scroll{position:absolute;left:0;right:0;bottom:22px;font-size:15px;color:#f3dcbb;
@@ -180,6 +188,8 @@ const CSS2 = `
 .arch__names em{font-family:'Cormorant Garamond',serif;font-style:normal;color:var(--gold);
  font-size:.9em;margin:0 6px}
 .arch__copy{font-family:'Amiri',serif;font-size:clamp(17px,4vw,22px);line-height:1.95;color:#513e38;margin:0}
+.arch__nums{font-family:'Cormorant Garamond',serif;letter-spacing:.3em;font-size:15px;
+ color:#a9814f;direction:ltr;display:inline-block;margin:4px 0 2px}
 .arch__copy--last{margin-top:4px}
 .arch__copy strong{font-weight:700;color:var(--burgundy)}
 .arch__divider{width:min(70%,270px);margin-top:8px;color:#b58f5b;opacity:.9}
@@ -208,6 +218,10 @@ const CSS3 = `
 .venue__address{font-family:'Amiri',serif;font-size:clamp(16px,3.8vw,19px);margin:0;color:#624b43}
 .venue__time{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:clamp(24px,5.4vw,30px);
  margin:8px 0 18px;font-weight:600}
+.venue__photo{width:min(100%,470px);margin:0 auto 18px;padding:6px;background:#fff8ee;
+ border:1px solid #c8a274;border-radius:22px;box-shadow:0 12px 28px #76412b22}
+.venue__photo img{display:block;width:100%;height:230px;object-fit:cover;object-position:center 46%;
+ border-radius:17px}
 .map-frame{width:min(100%,470px);height:320px;margin:0 auto 20px;border-radius:24px;
  border:2px solid #bd9966;overflow:hidden;background:#f1eee6;box-shadow:0 10px 32px #76412b25}
 .map-frame iframe{border:0;width:100%;height:100%;display:block}
@@ -257,11 +271,11 @@ const CSS3 = `
 .closing__heading{position:relative;z-index:1;font-family:'Aref Ruqaa',serif;
  font-size:clamp(27px,6.4vw,38px);font-weight:700;line-height:1.8;margin:0 auto;color:var(--burgundy)}
 .closing__flourish{position:relative;z-index:1;width:170px;margin:6px auto 0;color:#b58f5b;opacity:.9}
-.closing__composition{position:relative;z-index:1;margin:8px auto 0;max-width:520px;
- display:flex;flex-direction:column;align-items:center}
-.closing__couple{width:78%;max-height:400px;object-fit:contain;object-position:center bottom;
- -webkit-mask-image:radial-gradient(closest-side at 50% 54%,#000 62%,transparent 99%);
- mask-image:radial-gradient(closest-side at 50% 54%,#000 62%,transparent 99%)}
+.closing__photo{position:relative;z-index:1;width:min(74%,318px);margin:10px auto 14px;padding:7px;
+ background:linear-gradient(180deg,#fffaf1,#f6e3c8);border:1px solid #c8a274;
+ border-radius:180px 180px 16px 16px;box-shadow:0 16px 34px #5b26302b}
+.closing__photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 26%;
+ border-radius:172px 172px 10px 10px}
 .closing__copy{text-align:center;margin:0;padding:0;color:#764738}
 .closing__copy span{display:block;font:700 clamp(24px,5.6vw,34px) 'Aref Ruqaa',serif;color:var(--burgundy)}
 .closing__copy p{font-family:'Amiri',serif;font-size:18px;margin:2px 0 0;line-height:1.7}
@@ -284,7 +298,7 @@ const CSS3 = `
 @media(max-width:430px){
  .ceremony{padding:20px 10px 8px}
  .arch{padding:26px 16px}
- .closing__couple{width:86%}
+ .closing__photo{width:80%}
  .map-frame{height:290px}
 }
 `;
@@ -435,6 +449,10 @@ const VenueSection: React.FC = () => (
     <p className="venue__sub">{INVITE.venueSub}</p>
     <p className="venue__address">{INVITE.venueAddress}</p>
     <p className="venue__time">{INVITE.time}</p>
+    <figure className="venue__photo" data-reveal>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/assets/hall.jpg" alt="قاعة ريفيرا للمناسبات في الإسماعيلية" loading="lazy" />
+    </figure>
     <div className="map-frame" data-reveal>
       <iframe
         title="خريطة موقع قاعة ريفيرا في الإسماعيلية"
@@ -596,26 +614,21 @@ const ClosingSection: React.FC = () => (
       {INVITE.closingHeading}
     </h2>
     <Divider className="closing__flourish" />
-    <div className="closing__composition">
+    <figure className="closing__photo">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        className="closing__couple"
-        src="/assets/couple-cartoon.webp"
-        alt="رحمة وعمر، رسمة فنية للعروسين"
-        loading="lazy"
-      />
-      <div className="closing__copy">
-        <span>
-          {INVITE.bride.ar} &amp; {INVITE.groom.ar}
-        </span>
-        <p>{INVITE.closingLine}</p>
-      </div>
+      <img src="/assets/couple-photo.jpg" alt="عمر ورحمة في قاعة الحفل" loading="lazy" />
+    </figure>
+    <div className="closing__copy">
+      <span>
+        {INVITE.groom.ar} &amp; {INVITE.bride.ar}
+      </span>
+      <p>{INVITE.closingLine}</p>
     </div>
     <p className="closing__blessing">{INVITE.blessing}</p>
     <div className="closing__brand">
       <p>{INVITE.credit}</p>
       <strong>
-        {INVITE.bride.ar} &amp; {INVITE.groom.ar}
+        {INVITE.groom.ar} &amp; {INVITE.bride.ar}
       </strong>
       <small>{INVITE.dateShort}</small>
     </div>
@@ -739,7 +752,7 @@ export const App: React.FC = () => {
 
       <main>
         {/* Hero */}
-        <section className="hero" aria-label={`دعوة زفاف ${INVITE.bride.ar} و${INVITE.groom.ar}`}>
+        <section className="hero" aria-label={`دعوة زفاف ${INVITE.groom.ar} و${INVITE.bride.ar}`}>
           <div className="hero__glow" aria-hidden="true" />
           <div className="hero__speck" aria-hidden="true">
             {[
@@ -758,23 +771,25 @@ export const App: React.FC = () => {
               />
             ))}
           </div>
-          <svg className="hero__arch" viewBox="0 0 400 700" preserveAspectRatio="none" fill="none" aria-hidden="true">
-            <path d="M26 700V250C26 148 98 76 200 34c102 42 174 114 174 216v450" stroke="#d3a768" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
-            <path d="M48 700V258C48 164 112 98 200 60c88 38 152 104 152 198v442" stroke="#d3a768" strokeWidth="1" vectorEffect="non-scaling-stroke" opacity=".55" />
-          </svg>
-          <p className="hero__eyebrow hero__in d1">دعوة زفاف</p>
-          <h1 className="hero__names hero__in d2">
-            <span>{INVITE.bride.ar}</span>
-            <em>&amp;</em>
-            <span>{INVITE.groom.ar}</span>
-          </h1>
-          <p className="hero__latin hero__in d3">
-            {INVITE.bride.en} &amp; {INVITE.groom.en}
-          </p>
-          <div className="hero__rule hero__in d4" aria-hidden="true">
-            <Flower />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="hero__photo" src="/assets/hall.jpg" alt="قاعة ريفيرا في الإسماعيلية" />
+          <div className="hero__shade" aria-hidden="true" />
+          <div className="hero__words">
+            <p className="hero__eyebrow hero__in d1">دعوة زفاف</p>
+            <h1 className="hero__names hero__in d2">
+              <span>{INVITE.groom.ar}</span>
+              <em>&amp;</em>
+              <span>{INVITE.bride.ar}</span>
+            </h1>
+            <p className="hero__latin hero__in d3">
+              {INVITE.groom.en} &amp; {INVITE.bride.en}
+            </p>
+            <div className="hero__rule hero__in d4" aria-hidden="true">
+              <Flower />
+            </div>
+            <p className="hero__date hero__in d5">{INVITE.dateLong}</p>
+            <p className="hero__nums hero__in d5">{INVITE.dateNums}</p>
           </div>
-          <p className="hero__date hero__in d5">{INVITE.dateLong}</p>
           <div className="hero__scroll hero__in d5">
             اسحب للأسفل <span>⌄</span>
           </div>
@@ -789,9 +804,9 @@ export const App: React.FC = () => {
               <p className="arch__verse">{INVITE.verse}</p>
               <Flower className="arch__ornament" />
               <h2 className="arch__names">
-                <span>{INVITE.bride.ar}</span>
-                <em>&amp;</em>
                 <span>{INVITE.groom.ar}</span>
+                <em>&amp;</em>
+                <span>{INVITE.bride.ar}</span>
               </h2>
               <p className="arch__copy">
                 {INVITE.welcome}
@@ -802,6 +817,8 @@ export const App: React.FC = () => {
                 وذلك بمشيئة الله تعالى
                 <br />
                 <strong>يوم {INVITE.dateLong}</strong>
+                <br />
+                <span className="arch__nums">{INVITE.dateNums}</span>
                 <br />
                 في تمام الساعة <strong>{INVITE.time}</strong>
               </p>
