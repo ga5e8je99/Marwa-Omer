@@ -229,10 +229,13 @@ const CSS3 = `
 /* ---------- hall photo band ---------- */
 .hallband{position:relative;width:calc(100% + 40px);margin-inline:-20px;margin-block:26px 24px;
  overflow:hidden;background:#0d2b2c;isolation:isolate}
-.hallband img{display:block;width:100%;height:clamp(300px,52vh,460px);object-fit:cover;object-position:50% 42%;
+.hallband img{display:block;width:100%;height:clamp(300px,52vh,460px);object-fit:cover;object-position:50% 30%;
  transform:translate3d(0,var(--hall-shift,0px),0) scale(1.08);will-change:transform}
 .hallband::before,.hallband::after{content:'';position:absolute;left:0;right:0;height:72px;pointer-events:none;z-index:1}
 .hallband::before{top:0;background:linear-gradient(180deg,var(--canvas) 0%,#eef0ea00 100%)}
+.hallband__veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,#0b2a2b4d 0%,#0b2a2b1f 45%,#0b2a2b59 100%);
+ box-shadow:inset 0 0 90px #08282a55}
 .hallband::after{bottom:0;background:linear-gradient(0deg,var(--canvas) 0%,#eef0ea00 100%)}
 @media (prefers-reduced-motion: reduce){.hallband img{transform:none}}
 .map-frame{width:min(100%,470px);height:320px;margin:0 auto 20px;border-radius:24px;
@@ -493,13 +496,14 @@ const HallBand: React.FC = () => {
     <figure className="hallband">
       <img
         ref={ref}
-        src="/assets/hall-restored.jpg"
-        alt="Rivera & lereve wedding hall"
+        src="/assets/hero-couple.jpg"
+        alt="Omar and Rahma"
         loading="lazy"
         decoding="async"
-        width={1599}
-        height={984}
+        width={1000}
+        height={1322}
       />
+      <span className="hallband__veil" aria-hidden="true" />
     </figure>
   );
 };
@@ -699,7 +703,7 @@ const ClosingSection: React.FC = () => (
     <Divider className="closing__flourish" />
     <figure className="closing__photo">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/couple-photo.jpg" alt="Omar and Rahma" loading="lazy" />
+      <img src="/assets/closing-couple.jpg" alt="Omar and Rahma under the rose arch" loading="lazy" />
     </figure>
     <div className="closing__copy">
       <span>
