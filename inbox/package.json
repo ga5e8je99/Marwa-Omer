@@ -1,0 +1,9 @@
+{
+  "name": "omar-rahma-rsvp-inbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private inbox for Omar & Rahma wedding RSVP replies",
+  "dependencies": {
+    "@vercel/blob": "^3.0.1"
+  }
+}
