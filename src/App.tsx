@@ -290,8 +290,6 @@ const CSS3 = `
 .rsvp__feedback{min-height:22px;text-align:center;margin:6px 0 0;color:var(--burgundy);
  font-family:'Cairo',sans-serif;font-weight:700;font-size:14px}
 .rsvp__feedback.good{color:#386d47}
-.rsvp__note{margin:8px 0 0;text-align:center;font-family:'Cairo',sans-serif;font-size:12px;
- line-height:1.8;color:#a3897c}
 /* ---------- closing ---------- */
 .closing{position:relative;text-align:center;overflow:hidden;padding:64px 16px 30px;
  background:linear-gradient(180deg,#fbeedb 0%,#f7e4d0 55%,#f3dcc4 100%)}
@@ -585,24 +583,22 @@ const RsvpSection: React.FC = () => {
       submittedAt: new Date().toISOString(),
     };
 
+    let delivered = false;
     try {
-      await fetch('/api/rsvp', {
+      const res = await fetch('/api/rsvp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(entry),
       });
+      delivered = res.ok;
     } catch {
-      /* the site still keeps the reply on this device */
+      delivered = false;
     }
 
-    try {
-      const key = 'wedding_rsvps_local';
-      const previous = localStorage.getItem(key);
-      const list = previous ? (JSON.parse(previous) as unknown[]) : [];
-      list.unshift(entry);
-      localStorage.setItem(key, JSON.stringify(list));
-    } catch {
-      /* private mode: nothing more we can do */
+    if (!delivered) {
+      setState('error');
+      setFeedback('We could not send your reply. Please try again in a moment.');
+      return;
     }
 
     setState('done');
@@ -672,9 +668,6 @@ const RsvpSection: React.FC = () => {
           </button>
           <p className={'rsvp__feedback' + (state === 'done' ? ' good' : '')} role="status" aria-live="polite">
             {feedback}
-          </p>
-          <p className="rsvp__note">
-            This is a preview copy of the invitation: your reply is saved on this device and does not reach the couple on its own.
           </p>
         </form>
       </div>
