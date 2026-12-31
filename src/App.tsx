@@ -33,7 +33,7 @@ const INVITE = {
   credit: 'Made with love, so the night stays with you.',
 };
 
-const MUSIC = { src: '/assets/thousand-years.mp3', volume: 0.4 };
+const MUSIC = { src: '/assets/thousand-years-orchestral.mp3', volume: 0.4 };
 
 /* ------------------------------------------------------------------ */
 /*  Styles                                                             */
